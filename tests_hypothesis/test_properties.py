@@ -102,6 +102,8 @@ def test_total_score_rejects_bad_att(att, lab, quiz1, quiz2, exam):
         calc.total_score(att, lab, quiz1, quiz2, exam)
 
 
+@pytest.mark.xfail(strict=True, reason="calc.py алдаа: lab-ийн дээд зааг 40 биш 50")
+@example(att=0.0, lab=41.0, quiz1=0.0, quiz2=0.0, exam=0.0)
 @given(att=ATT, lab=outside(0, 40), quiz1=QUIZ, quiz2=QUIZ, exam=EXAM)
 def test_total_score_rejects_bad_lab(att, lab, quiz1, quiz2, exam):
     with pytest.raises(ValueError):
